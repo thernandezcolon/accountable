@@ -7,6 +7,16 @@ The frontend gets its data from the backend's JSON API. The backend keeps the da
 
 Prefer popular, well-supported libraries to custom code, such as for the data tables, the charts and the drag-and-drop pipeline. Don't hand-roll what a mature library does well.
 
+Libraries chosen for the frontend:
+
+- Data tables: TanStack Table
+- Charts: Recharts
+- Drag and drop for the pipeline, with keyboard support: dnd-kit
+- Server data and instant updates that roll back on failure: TanStack Query
+- Fonts: `@fontsource` packages for Instrument Sans, Instrument Serif and JetBrains Mono, so the app works offline
+
+Backend notes: turn on SQLite foreign keys for every connection, and have Vite proxy `/api` to the backend during `npm run dev`.
+
 For now it runs locally. Later, Supabase will provide sign-in and the database, and the app will be deployed to Render.
 
 Commands are npm scripts in a `package.json` at the repo root, with `frontend/` as an npm workspace, so they work the same on Mac, Linux and Windows:
